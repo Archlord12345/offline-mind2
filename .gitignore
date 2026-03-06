@@ -1,0 +1,30 @@
+# Node dependencies
+node_modules/
+dist/
+build/
+.npm
+.yarn
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+
+# Electron/Desktop
+out/
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+.project
+
+# Logs
+*.log
+backend.log
+vite.log
