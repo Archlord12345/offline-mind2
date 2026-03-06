@@ -15,7 +15,7 @@ function createWindow() {
       contextIsolation: false,
     },
     titleBarStyle: 'hiddenInset',
-    backgroundColor: '#0d1117'
+    backgroundColor: '#050505'
   });
 
   // Load from Vite dev server if VITE_DEV_SERVER_URL exists,
@@ -29,30 +29,32 @@ function createWindow() {
 }
 
 function startBackend() {
-    console.log("Starting Python backend...");
+    console.log("Starting OFFLINE MIND Backend...");
 
     const backendPath = path.join(__dirname, '../backend/main.py');
     const pythonCmd = os.platform() === 'win32' ? 'python' : 'python3';
 
+    // Start Python process
     backendProcess = spawn(pythonCmd, [backendPath], {
       env: { ...process.env, OLLAMA_URL: "http://localhost:11434/api/generate" }
     });
 
     backendProcess.stdout.on('data', (data) => {
-        console.log(`Backend Log: ${data}`);
+        console.log(`[Backend Log]: ${data}`);
     });
 
     backendProcess.stderr.on('data', (data) => {
-        console.error(`Backend Error Log: ${data}`);
+        console.error(`[Backend Error]: ${data}`);
     });
 
     backendProcess.on('error', (err) => {
-        console.error('Failed to start backend process:', err);
+        console.error('CRITICAL: Failed to start backend process:', err);
     });
 }
 
 app.on('ready', () => {
-    // startBackend(); // Start the AI bridge backend when Electron is ready
+    // startBackend(); // UNCOMMENTED: Start the AI bridge backend when Electron is ready
+    startBackend();
     createWindow();
 });
 
@@ -61,7 +63,7 @@ app.on('window-all-closed', function () {
     app.quit();
   }
   if (backendProcess) {
-    console.log("Killing backend process...");
+    console.log("Shutting down OFFLINE MIND Backend...");
     backendProcess.kill();
   }
 });
